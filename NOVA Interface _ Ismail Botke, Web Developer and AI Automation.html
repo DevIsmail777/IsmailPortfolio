@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVA Interface | Ismail Botke, Web Developer and AI Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF4FA;--panel:#FFFFFF;--ink:#05263D;--muted:#3E6179;--c:#007CB0;--w:#B85F00;--line:#9CC6DB;--ok:#0A8F4E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#020B18;--panel:#06182C;--ink:#D8F6FF;--muted:#7FB5C9;--c:#35E0FF;--w:#FFB020;--line:#124A63;--ok:#37E58F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#020B18;--panel:#06182C;--ink:#D8F6FF;--muted:#7FB5C9;--c:#35E0FF;--w:#FFB020;--line:#124A63;--ok:#37E58F;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font-family:Rajdhani,system-ui,sans-serif;font-weight:500;font-size:1.15rem;line-height:1.5;color:var(--ink);background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--c) 14%,var(--bg)),var(--bg) 60%) fixed,var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--c) 5%,transparent) 3px 4px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+h1,h2,h3{font-family:Orbitron,system-ui,sans-serif;margin:0;letter-spacing:.02em}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1.25rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:1rem}
+.bar b{font-family:Orbitron,sans-serif;color:var(--c);font-weight:800}
+.bar nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.bar a{color:var(--muted);text-decoration:none}.bar a:hover{color:var(--c)}
+.bar .st{color:var(--ok)}.bar .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:.4rem;box-shadow:0 0 8px var(--ok);animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+button,.btn{font:inherit;font-weight:600;color:var(--c);background:transparent;border:1px solid var(--c);padding:.35rem .9rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+main{position:relative;z-index:1;max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.p{position:relative;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);padding:1.1rem 1.2rem}
+.p::before,.p::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--c)}
+.p::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.p::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.p h2{font-size:1rem;color:var(--c);margin-bottom:.6rem;font-weight:500}
+.hero{display:grid;gap:1.25rem;padding:2rem 0;grid-template-columns:1fr;align-items:center}
+@media (min-width:60rem){.hero{grid-template-columns:1fr 1.2fr 1fr;min-height:80vh}}
+.core{text-align:center;order:-1}
+@media (min-width:60rem){.core{order:0}}
+#rx{width:min(86vw,26rem);aspect-ratio:1;display:block;margin:0 auto}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;margin-top:.5rem}
+#greet{color:var(--muted);margin:.4rem auto 1rem;max-width:30rem}
+#boot{margin:0;font:inherit;font-size:1rem;color:var(--ink);white-space:pre-wrap;min-height:9rem}
+#boot .ok{color:var(--ok)}
+.tb{margin-bottom:.9rem;font-size:1rem}.tb div{display:flex;justify-content:space-between}
+.tb i{display:block;height:6px;background:var(--line);margin-top:.25rem}.tb i b{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--c),var(--w));transition:width 1.1s ease}
+section{padding:3rem 0}
+.sh{margin-bottom:1.5rem}.sh h2{font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:800}.sh p{color:var(--muted);margin:.3rem 0 0;max-width:42rem}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s}.rv.in{opacity:1;transform:none}
+details{margin-bottom:.6rem}
+summary{cursor:pointer;list-style:none;font-family:Orbitron,sans-serif;display:flex;justify-content:space-between;gap:1rem;font-size:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--w);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:.7rem 0 0;color:var(--muted)}details p b{color:var(--ink);font-weight:600}
+.lab{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media (min-width:60rem){.lab{grid-template-columns:1.6fr 1fr}}
+#nn{width:100%;height:auto;display:block}
+.sl{display:grid;gap:.5rem;margin:.8rem 0}.sl label{display:flex;gap:.8rem;align-items:center}
+.sl input{flex:1;accent-color:var(--c)}
+#out{color:var(--w);font-family:Orbitron,sans-serif;font-size:.95rem;margin-top:.5rem}
+.radar{display:grid;gap:1.25rem;grid-template-columns:1fr;align-items:center}
+@media (min-width:56rem){.radar{grid-template-columns:1fr 1fr}}
+#rd{width:100%;max-width:26rem;margin:0 auto;display:block}
+.m{display:grid;gap:.3rem 1.5rem;grid-template-columns:1fr;padding:1rem 0;border-top:1px solid var(--line)}
+@media (min-width:48rem){.m{grid-template-columns:14rem 1fr auto}}
+.m:first-of-type{border-top:0}.m h3{font-size:1rem}.m p{margin:0;color:var(--muted)}
+.tag{font-size:.9rem;padding:.1rem .7rem;border:1px solid var(--ok);color:var(--ok);align-self:start;justify-self:start}.tag.w{border-color:var(--w);color:var(--w)}
+.con{display:flex;flex-direction:column;height:24rem}
+#co{flex:1;overflow:auto;font-size:1.05rem;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+#co .u{color:var(--w)}#co .a{color:var(--c)}
+.cl{display:flex;gap:.5rem;margin-top:.6rem;align-items:center}
+.cl span{color:var(--w)}.cl input{flex:1;min-width:0;font:inherit;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:.3rem}
+.cl input:focus{outline:0;border-color:var(--c)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:2rem 1rem calc(2rem + 0px);border-top:1px solid var(--line);font-size:1rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><b>NOVA</b>
+ <nav aria-label="Main"><a href="#modules">Learn AI</a><a href="#lab">Neural lab</a><a href="#skills">Skills</a><a href="#missions">Missions</a><a href="#profile">Profile</a><a href="#console">Console</a><button id="theme" type="button">Theme</button></nav>
+ <span class="st"><span id="clock">--:--:--</span> systems online</span></div>
+<main>
+ <div class="hero">
+  <div class="p"><h2>System boot</h2><pre id="boot" aria-live="polite"></pre></div>
+  <div class="core"><canvas id="rx" role="img" aria-label="Animated reactor-style core with rotating rings"></canvas>
+   <h1>Ismail Botke</h1><p id="greet"></p>
+   <a class="btn" href="#modules">Begin briefing</a></div>
+  <div class="p"><h2>Live telemetry</h2>
+   <div class="tb"><div><span>Neural core load</span><span data-v>--</span></div><i><b></b></i></div>
+   <div class="tb"><div><span>Inference latency</span><span data-v>--</span></div><i><b></b></i></div>
+   <div class="tb"><div><span>Model accuracy</span><span data-v>--</span></div><i><b></b></i></div>
+   <div class="tb"><div><span>Memory usage</span><span data-v>--</span></div><i><b></b></i></div></div>
+ </div>
+
+ <section id="modules"><div class="sh rv"><h2>Knowledge modules</h2><p>A plain-language briefing on the main areas of artificial intelligence. Open a module to read it.</p></div>
+  <div class="p rv">
+   <details open><summary>Machine learning</summary><p><b>What it is:</b> software that learns patterns from examples instead of following hand-written rules.<br><b>How it works:</b> a model makes a guess, measures how wrong it was, and nudges its internal numbers to do better, repeated millions of times.<br><b>Used for:</b> spam filters, fraud detection, recommendations.</p></details>
+   <details><summary>Deep learning</summary><p><b>What it is:</b> machine learning with many-layered neural networks.<br><b>How it works:</b> early layers pick up simple features like edges or word fragments, and later layers combine them into concepts.<br><b>Used for:</b> speech recognition, image analysis, translation.</p></details>
+   <details><summary>Natural language processing</summary><p><b>What it is:</b> teaching computers to read, write, and reason about human language.<br><b>How it works:</b> text is split into tokens, turned into numbers, and processed by models that weigh how each word relates to the others.<br><b>Used for:</b> chat assistants, search, summarization.</p></details>
+   <details><summary>Computer vision</summary><p><b>What it is:</b> helping machines understand images and video.<br><b>How it works:</b> networks scan pixels for patterns, then classify, locate, or track what they find.<br><b>Used for:</b> medical imaging, quality inspection, driver assistance.</p></details>
+   <details><summary>Reinforcement learning</summary><p><b>What it is:</b> learning by trial and error to earn rewards.<br><b>How it works:</b> an agent tries actions, gets feedback, and gradually favors the choices that pay off.<br><b>Used for:</b> game playing, robotics, resource scheduling.</p></details>
+   <details><summary>Generative AI</summary><p><b>What it is:</b> models that create new text, images, audio, or code.<br><b>How it works:</b> they learn the statistical shape of their training data and sample new material that fits it.<br><b>Used for:</b> drafting, design, prototyping, coding help.</p></details>
+  </div></section>
+
+ <section id="lab"><div class="sh rv"><h2>Neural lab</h2><p>A tiny network with fixed weights. Move the inputs and watch each layer respond.</p></div>
+  <div class="lab rv">
+   <div class="p"><canvas id="nn" width="720" height="300" role="img" aria-label="Diagram of a small neural network with four layers"></canvas></div>
+   <div class="p"><h2>Inputs</h2>
+    <div class="sl"><label>Input 1<input type="range" min="0" max="100" value="70" data-i="0"></label><label>Input 2<input type="range" min="0" max="100" value="30" data-i="1"></label><label>Input 3<input type="range" min="0" max="100" value="80" data-i="2"></label></div>
+    <button id="run" type="button">Run inference</button><div id="out" aria-live="polite"></div>
+    <p style="color:var(--muted);font-size:1rem;margin:.8rem 0 0">Each node multiplies its inputs by weights, adds them up, and passes the result through an activation function. Cyan links boost a node, amber links suppress it.</p></div>
+  </div></section>
+
+ <section id="skills"><div class="sh rv"><h2>Capability scan</h2><p>Core skills from the resume, on a rough self-rating scale.</p></div>
+  <div class="radar rv"><svg id="rd" viewBox="-170 -150 340 300" role="img" aria-label="Radar chart of skills"></svg>
+   <div class="p"><h2>Stack</h2><p style="margin:0;color:var(--muted)">HTML, CSS, Python, and Django for full-stack web applications, SQL for data, plus AI automation and prompt engineering. Currently studying AI & Machine Learning, and also familiar with C++, C#, and JavaScript.</p></div></div></section>
+
+ <section id="missions"><div class="sh rv"><h2>Mission log</h2><p>Five real builds, from business websites to software for field teams.</p></div>
+  <div class="p rv">
+   <div class="m"><h3>NZB Chemicals 3D website</h3><p>An interactive, 3D-enabled web experience that showcases products and company offerings with modern visuals.</p><span class="tag w">In progress</span></div><div class="m"><h3>HR payroll website</h3><p>A web platform for employee records, salary calculations, and payroll administration.</p><span class="tag">Built</span></div>
+   <div class="m"><h3>360 FieldOps</h3><p>An employee tracking application that improves visibility and coordination for field teams.</p><span class="tag">Built</span></div>
+   <div class="m"><h3>Universal Enterprises</h3><p>A responsive business website that presents company services clearly to clients.</p><span class="tag">Built</span></div><div class="m"><h3>Isan Coffee</h3><p>A welcoming cafe website that highlights the menu with a customer-focused design.</p><span class="tag">Built</span></div>
+  </div></section>
+
+ <section id="profile"><div class="sh rv"><h2>Operator profile</h2><p>The person behind the interface.</p></div>
+ <div class="lab rv">
+  <div class="p"><h2>Summary</h2><p style="margin:0 0 .8rem">Detail-oriented web developer and B.Sc. AI & Machine Learning student with hands-on experience building full-stack web applications, business websites, and custom tracking systems. I combine modern web development with AI automation and prompt engineering to build practical, efficient digital solutions.</p><p style="margin:0;color:var(--muted)">Strengths: a fast learner who turns real business requirements into working web solutions, with a focus on clean user experience and automation efficiency. Seeking an entry-level web developer role.</p><div class="chips" style="margin-top:1rem"><a class="btn" href="mailto:ismailbotke@gmail.com">ismailbotke@gmail.com</a><a class="btn" href="tel:+917039774412">+91 7039774412</a></div></div>
+  <div class="p"><h2>Education</h2><p style="margin:0 0 .8rem"><b>B.Sc. in AI & Machine Learning</b><br>NKTT College, Thane. Currently in second year.</p><p style="margin:0"><b>Higher Secondary Certificate (12th Science, IT)</b><br>Shreeram Vidyalaya Jr. College of Science and Commerce.</p></div>
+ </div></section>
+
+ <section id="console"><div class="sh rv"><h2>Console</h2><p>Talk to the interface. Type a command or tap one.</p></div>
+  <div class="p con rv"><div id="co" aria-live="polite"></div>
+   <form class="cl" id="cf"><span>&gt;</span><input id="ci" autocomplete="off" aria-label="Command" placeholder="type help"></form>
+   <div class="chips" id="chips"></div>
+   <div class="chips"><button type="button" id="vo">Voice: off</button></div></div></section>
+</main>
+<footer>© 2026 Ismail Ateeque Botke. ismailbotke@gmail.com</footer>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,R=document.documentElement;
+function V(n){return getComputedStyle(R).getPropertyValue(n).trim()}
+function $(i){return document.getElementById(i)}
+var C,W,LN;function cols(){C=V('--c');W=V('--w');LN=V('--line')}cols();
+$('theme').onclick=function(){R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';cols();drawRadar(rdT);nnDraw(reveal)};
+/* clock + greeting */
+function clk(){$('clock').textContent=new Date().toLocaleTimeString([], {hour12:false})}clk();setInterval(clk,1000);
+var hr=new Date().getHours(),gt=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+$('greet').textContent=gt+'. I’m NOVA, the guide to this site. Ismail is a web developer and AI automation specialist, and I’ll walk you through his work and how AI works.';
+/* boot */
+var BL=[['Starting NOVA core',1],['Loading neural modules',1],['Calibrating sensors',1],['Linking knowledge base',1],['All systems online',0]],bt=$('boot');
+(function boot(i,j){if(i>=BL.length)return;var l='> '+BL[i][0]+(BL[i][1]?' ... ':'');if(RM){bt.innerHTML+=l+(BL[i][1]?'<span class="ok">OK</span>':'')+'\n';return boot(i+1,0)}
+ if(j<=l.length){var cur=bt.innerHTML.split('\n').slice(0,i).join('\n');bt.innerHTML=(i?cur+'\n':'')+l.slice(0,j);return setTimeout(function(){boot(i,j+1)},22)}
+ bt.innerHTML=bt.innerHTML+(BL[i][1]?'<span class="ok">OK</span>':'')+'\n';setTimeout(function(){boot(i+1,0)},250)})(0,0);
+/* telemetry */
+var tb=[].slice.call(document.querySelectorAll('.tb')),tv=[62,38,94,47],un=['%',' ms','%','%'];
+function tel(){tb.forEach(function(e,i){tv[i]=Math.max(10,Math.min(99,tv[i]+(Math.random()-.5)*(i===2?2:14)));e.querySelector('b').style.width=tv[i]+'%';e.querySelector('[data-v]').textContent=(i===1?Math.round(tv[i]*.6):tv[i].toFixed(i===2?1:0))+un[i]})}
+tel();setInterval(tel,1800);
+/* reactor */
+var rc=$('rx'),rx=rc.getContext('2d'),S=0;
+function rsz(){var d=Math.min(devicePixelRatio||1,2),b=rc.getBoundingClientRect();S=b.width;rc.width=S*d;rc.height=S*d;rx.setTransform(d,0,0,d,0,0)}
+function ring(r,a0,a1,w,c,al){rx.beginPath();rx.arc(0,0,r,a0,a1);rx.lineWidth=w;rx.strokeStyle=c;rx.globalAlpha=al;rx.stroke()}
+function reactor(ts){var t=RM?0:ts/1000,u=S/400;rx.clearRect(0,0,S,S);rx.save();rx.translate(S/2,S/2);rx.scale(u,u);
+ var p=.5+.5*Math.sin(t*2.2);
+ var g=rx.createRadialGradient(0,0,0,0,0,150);g.addColorStop(0,C);g.addColorStop(1,'transparent');rx.globalAlpha=.18+.12*p;rx.fillStyle=g;rx.beginPath();rx.arc(0,0,150,0,7);rx.fill();
+ rx.globalAlpha=1;
+ for(var i=0;i<72;i++){var a=i/72*6.283+t*.15,l=i%6?5:12;rx.beginPath();rx.moveTo(Math.cos(a)*186,Math.sin(a)*186);rx.lineTo(Math.cos(a)*(186-l),Math.sin(a)*(186-l));rx.lineWidth=1.5;rx.strokeStyle=C;rx.globalAlpha=.7;rx.stroke()}
+ ring(170,0,7,1,C,.35);
+ for(var k=0;k<3;k++)ring(150,t*.6+k*2.09,t*.6+k*2.09+1.3,6,C,.9);
+ for(var k=0;k<4;k++)ring(120,-t*.9+k*1.57,-t*.9+k*1.57+.9,3,W,.9);
+ ring(96,0,7,1,C,.5);
+ for(var k=0;k<10;k++){var a=k/10*6.283+t*1.4;rx.save();rx.rotate(a);rx.globalAlpha=.9;rx.fillStyle=C;rx.fillRect(70,-6,22,12);rx.restore()}
+ rx.globalAlpha=1;ring(56,0,7,3,W,.9);
+ var c=rx.createRadialGradient(0,0,0,0,0,50);c.addColorStop(0,'#fff');c.addColorStop(.35,C);c.addColorStop(1,'transparent');rx.globalAlpha=.75+.25*p;rx.fillStyle=c;rx.beginPath();rx.arc(0,0,50,0,7);rx.fill();
+ rx.restore();rx.globalAlpha=1}
+rsz();addEventListener('resize',rsz);
+(function lp(ts){reactor(ts);if(!RM)requestAnimationFrame(lp)})(0);
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.querySelector&&e.target.querySelector('#rd'))radarIn()}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')});if(!rdT)radarIn()},4000);
+/* neural lab */
+var L=[3,5,5,2],seed=11,Wt=[],In=[.7,.3,.8],reveal=3,cv=$('nn'),cx=cv.getContext('2d'),A=[];
+function rn(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(var l=0;l<3;l++){Wt[l]=[];for(var i=0;i<L[l];i++){Wt[l][i]=[];for(var j=0;j<L[l+1];j++)Wt[l][i][j]=(rn()-.5)*3.2}}
+function fwd(){A=[In.slice()];for(var l=0;l<3;l++){var o=[];for(var j=0;j<L[l+1];j++){var s=0;for(var i=0;i<L[l];i++)s+=A[l][i]*Wt[l][i][j];o.push(1/(1+Math.exp(-s)))}A.push(o)}}
+function pos(l,i){return[(l+.5)/4*720,(i+.5)/L[l]*300]}
+function nnDraw(rv){fwd();cx.clearRect(0,0,720,300);
+ for(var l=0;l<3;l++)for(var i=0;i<L[l];i++)for(var j=0;j<L[l+1];j++){var a=pos(l,i),b=pos(l+1,j),w=Wt[l][i][j];cx.globalAlpha=(l<rv?.15+.7*Math.min(1,Math.abs(w)/1.6)*A[l][i]:.06);cx.strokeStyle=w>0?C:W;cx.lineWidth=1.3;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+ for(var l=0;l<4;l++)for(var i=0;i<L[l];i++){var q=pos(l,i),on=l<=rv;cx.globalAlpha=1;cx.beginPath();cx.arc(q[0],q[1],15,0,7);cx.fillStyle=V('--panel');cx.fill();cx.lineWidth=2;cx.strokeStyle=C;cx.stroke();cx.globalAlpha=on?A[l][i]:.05;cx.fillStyle=C;cx.beginPath();cx.arc(q[0],q[1],11,0,7);cx.fill()}
+ cx.globalAlpha=1;cx.fillStyle=V('--muted');cx.font='16px Rajdhani,sans-serif';cx.textAlign='center';['Inputs','Hidden','Hidden','Outputs'].forEach(function(t,l){cx.fillText(t,(l+.5)/4*720,294)});
+ var o=A[3],tot=o[0]+o[1];$('out').textContent=rv>=3?('Prediction: '+(o[0]>=o[1]?'Class A':'Class B')+' ('+Math.round(Math.max(o[0],o[1])/tot*100)+'%)'):'Computing...'}
+document.querySelectorAll('.sl input').forEach(function(s){s.oninput=function(){In[+s.dataset.i]=s.value/100;reveal=3;nnDraw(3)}});
+$('run').onclick=function(){if(RM){nnDraw(3);return}reveal=-1;var k=-1;(function st(){nnDraw(k);if(k<3){k++;setTimeout(st,420)}else reveal=3})()};
+nnDraw(3);
+/* radar */
+var RS=[['HTML',90],['CSS',85],['Python',80],['Django',75],['SQL',70],['AI automation',80]],rdT=0,rd=$('rd'),NS='http://www.w3.org/2000/svg';
+function drawRadar(t){var n=RS.length,h='';
+ [.25,.5,.75,1].forEach(function(f){var pts=RS.map(function(_,i){var a=i/n*6.283-1.5708;return(Math.cos(a)*110*f).toFixed(1)+','+(Math.sin(a)*110*f).toFixed(1)}).join(' ');h+='<polygon points="'+pts+'" fill="none" stroke="'+LN+'" stroke-width="1"/>'});
+ RS.forEach(function(r,i){var a=i/n*6.283-1.5708,x=Math.cos(a)*110,y=Math.sin(a)*110;h+='<line x1="0" y1="0" x2="'+x+'" y2="'+y+'" stroke="'+LN+'"/><text x="'+(Math.cos(a)*134)+'" y="'+(Math.sin(a)*134+4)+'" text-anchor="middle" font-size="12" fill="'+V('--muted')+'" font-family="Rajdhani,sans-serif">'+r[0]+'</text>'});
+ var pp=RS.map(function(r,i){var a=i/n*6.283-1.5708,d=110*r[1]/100*t;return(Math.cos(a)*d).toFixed(1)+','+(Math.sin(a)*d).toFixed(1)}).join(' ');
+ h+='<polygon points="'+pp+'" fill="'+C+'" fill-opacity=".25" stroke="'+C+'" stroke-width="2"/>';rd.innerHTML=h}
+function radarIn(){if(RM){rdT=1;return drawRadar(1)}var s=null;(function f(ts){s=s||ts;rdT=Math.min((ts-s)/1400,1);drawRadar(1-Math.pow(1-rdT,3));if(rdT<1)requestAnimationFrame(f)})(performance.now())}
+drawRadar(0);
+/* console */
+var co=$('co'),ci=$('ci'),voice=false;
+var CMD={
+ help:'Commands: about, ai, skills, projects, education, contact, time, clear.',
+ about:'Ismail Ateeque Botke is a web developer and AI automation specialist from Thane, Maharashtra, studying B.Sc. AI & Machine Learning. He builds full-stack web applications, business websites, and tracking systems.',
+ ai:'Artificial intelligence is software that performs tasks that normally need human judgment, such as recognising images, understanding language, or making predictions. Open the knowledge modules above for the details.',
+ skills:'HTML, CSS, Python, Django, SQL, full-stack and application development, AI automation, and prompt engineering. Also familiar with C++, C#, and JavaScript.',
+ projects:'NZB Chemicals 3D website (in progress), HR payroll website, 360 FieldOps, Universal Enterprises website, and Isan Coffee website. See the mission log above.',
+ contact:'Email: ismailbotke@gmail.com. Phone: +91 7039774412.',
+ education:'B.Sc. in AI & Machine Learning, second year, NKTT College, Thane. Higher Secondary Certificate (12th Science, IT), Shreeram Vidyalaya Jr. College of Science and Commerce.',
+ time:function(){return 'Local time is '+new Date().toLocaleTimeString()+'.'}};
+['help','about','ai','skills','projects','education','contact'].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){run(c)};$('chips').appendChild(b)});
+var busy=false;
+function say(t){if(voice&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+function run(c){if(busy)return;c=c.trim().toLowerCase();if(!c)return;co.innerHTML+='<span class="u">&gt; '+c.replace(/</g,'&lt;')+'</span>\n';
+ if(c==='clear'){co.innerHTML='';return}
+ var r=CMD[c];if(typeof r==='function')r=r();if(!r)r='Unknown command. Type help to see what I can do.';
+ say(r);var s=document.createElement('span');s.className='a';co.appendChild(s);
+ if(RM){s.textContent=r+'\n';co.scrollTop=co.scrollHeight;return}
+ busy=true;var i=0;(function t(){s.textContent=r.slice(0,i);co.scrollTop=co.scrollHeight;if(i++<r.length)setTimeout(t,12);else{s.textContent=r+'\n';busy=false}})()}
+$('cf').onsubmit=function(e){e.preventDefault();run(ci.value);ci.value=''};
+$('vo').onclick=function(){voice=!voice;$('vo').textContent='Voice: '+(voice?'on':'off');if(!voice&&window.speechSynthesis)speechSynthesis.cancel()};
+co.innerHTML='<span class="a">NOVA online. Type help to see commands.\n</span>';
+})();
+</script>
+</body>
+</html>
